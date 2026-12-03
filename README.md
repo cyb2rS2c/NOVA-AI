@@ -85,25 +85,17 @@ The system understands technical requests, generates Linux commands, executes ap
 - Qwen 3.5:9B model
 - Internet connection for initial installation and model download
 
-## Installation
-
-### 1\. Install, Configure and pull Ollama (Qwen 3.5:9B model).
-
-```bash
-chmod +x setup.sh;./setup.sh
-```
-
-### 2\. Clone the Repository
+### 1\. Clone the Repository
 
 ```bash
 git clone https://github.com/cyb2rS2c/NOVA-AI.git
 cd NOVA-AI
 ```
 
-### 3\. Install Python Dependencies
+### 2\. Install, Configure, pull and Run NOVA-AI (Qwen 3.5:9B model).
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt; chmod +x setup.sh;./setup.sh
 ```
 
 ## Usage
