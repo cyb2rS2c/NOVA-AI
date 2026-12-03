@@ -2,7 +2,6 @@ import json
 import subprocess
 import urllib.request
 import urllib.error
-import pyfiglet
 import os
 import signal
 from colorama import Fore, Style, init
@@ -145,23 +144,45 @@ Your goal is to be a reliable, intelligent Linux assistant.
 
 def banner():
 
+    os.system("clear")
+    print()
+    print("\033[0;37m    \033[0;97m \033[0;31m▄▀▀▄\033[0;97m \033[0;31m▀▄\033[0;97m \033[0;31m▄▀▀▀▀▄\033[0;37m \033[0;97m \033[0;31m▄▀▀▄\033[0;97m \033[0;31m▄▀▀▄\033[0;97m \033[0;31m▄▀▀█▄\033[0;37m     \033[0;97m \033[0;31m▄▀▀█▄\033[0;37m \033[0;97m \033[0;31m▄▀▀█▀▄\033[0;37m  \033[0m")
+    print("\033[0;37m    \033[0;31m█\033[0;97m  \033[0;31m█\033[0;97m \033[0;31m█\033[0;97m \033[0;31m██\033[0;97m      \033[0;31m██\033[0;97m   \033[0;31m█\033[0;97m    \033[0;31m█▐\033[0;97m \033[0;31m▄▀\033[0;97m \033[0;31m▀▄\033[0;37m    \033[0;31m▐\033[0;97m \033[0;31m▄▀\033[0;97m \033[0;31m▀▄█ \033[0;97m  \033[0;31m█\033[0;97m  \033[0;31m█\033[0;37m \033[0m")
+    print("\033[0;37m    \033[0;31m▐\033[0;97m  \033[0;31m█\033[0;97m  \033[0;31m▀██\033[0;97m      \033[0;31m█▐\033[0;97m  \033[0;31m█\033[0;97m    \033[0;31m█\033[0;37m \033[0;97m  \033[0;31m█▄▄▄█\033[0;37m    \033[0;97m  \033[0;31m█▄▄▄█▐ \033[0;97m  \033[0;31m█\033[0;97m  \033[0;31m▐\033[0;37m \033[0m")
+    print("\033[0;37m    \033[0;97m  \033[0;31m█\033[0;97m   \033[0;31m█\033[0;37m \033[0;31m▀▄   \033[0;97m \033[0;31m▄▀\033[0;97m   \033[0;31m█\033[0;97m   \033[0;31m▄▀\033[0;37m \033[0;97m \033[0;31m▄▀\033[0;97m   \033[0;31m█\033[0;37m    \033[0;97m \033[0;31m▄▀\033[0;97m   \033[0;31m█    █\033[0;37m    \033[0m")
+    print("\033[0;37m    \033[0;31m▄▀\033[0;97m   \033[0;31m█\033[0;37m  \033[0;97m \033[0;31m ▀▀▀▀\033[0;37m  \033[0;97m    \033[0;31m▀▄▀\033[0;37m   \033[0;31m█\033[0;97m   \033[0;31m▄▀\033[0;37m     \033[0;31m█\033[0;97m   \033[0;31m▄▀\033[0;37m \033[0;97m \033[0;31m▄▀▀▀▀▀▄\033[0;37m \033[0m")
+    print("\033[0;37m    \033[0;31m█\033[0;97m    \033[0;31m▐\033[0;37m                    \033[0;31m▐\033[0;97m   \033[0;31m▐\033[0;37m      \033[0;31m▐\033[0;97m   \033[0;31m▐\033[0;37m  \033[0;31m█\033[0;97m       \033[0;31m█\033[0m")
+    print("\033[0;37m    \033[0;31m▐\033[0;37m                                           \033[0;31m▐\033[0;97m       \033[0;31m▐\033[0m")
+    print()
+    print(R + BOLD + "                 AUTHOR: cyb2rS2c" + RESET)
+    print()
     print(G + BOLD)
+    print(R + BOLD + "       [ ROOT ACCESS // SYSTEM INITIALIZED ]")
+    print(C + "       [ NEURAL ENGINE : ONLINE ]")
+    print(M + "       [ OLLAMA CORE : CONNECTED ]")
+    print(G + "       [ LINUX COMMAND INTERFACE ]")
 
-    print(pyfiglet.figlet_format(
-        "NOVA AI",
-        font="slant"
-    ))
+    print(R + "=" * 60)
 
-    print(C + "       [ LINUX INTELLIGENCE SYSTEM ]")
-    print(G + "       [ LOCAL OLLAMA CONNECTION ]")
-    print(M + "       [ CYBER TERMINAL v2.1 ]")
+    print(Y + "       [ STATUS ] " + G + "SYSTEM ONLINE")
+    print(Y + "       [ MODEL  ] " + W + MODEL)
+    print(Y + "       [ MODE   ] " + C + "LOCAL AI AGENT")
+    print(Y + "       [ ACCESS ] " + R + "COMMAND EXECUTION ENABLED")
 
-    print(G + "-" * 55)
-    print(Y + "       SYSTEM STATUS: ONLINE")
-    print(Y + "       MODEL: " + MODEL)
-    print(G + "-" * 55 + RESET)
+    print(R + "=" * 60)
 
-
+    print(R + BOLD + """
+       ╔══════════════════════════════════╗
+       ║                                  ║
+       ║       N O V A   I N T E L        ║
+       ║                                  ║
+       ║      CYBER OPERATIONS UNIT       ║
+       ║       LINUX AI TERMINAL          ║
+       ║                                  ║
+       ╚══════════════════════════════════╝
+    """ + RESET)
+    print(C + "       [ THINK ] [ EXECUTE ] [ ANALYZE ]")
+    print(G + "-" * 60 + RESET)
 # ==========================================
 # OLLAMA STREAMING REQUEST
 # ==========================================
