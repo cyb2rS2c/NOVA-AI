@@ -198,6 +198,13 @@ Important security considerations:
 - Commands are executed through Bash and inherit the privileges of the running process.
 
 ---
+
+## Screenshots
+
+- [NOVA AI Main Interface](https://github.com/cyb2rS2c/NOVA-AI/blob/main/Images/nova1.png)
+
+- [NOVA AI Example](https://github.com/cyb2rS2c/NOVA-AI/blob/main/Images/nova2.png)
+
 ## Author
 cyb2rS2c - [GitHub Profile](https://github.com/cyb2rS2c)
 
