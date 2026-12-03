@@ -146,7 +146,7 @@ Check why a Linux service is failing.
 
 ### Command Approval
 
-Before executing a Bash command, HACK AI displays the proposed command and requests approval.
+Before executing a Bash command, NOVA AI displays the proposed command and requests approval.
 
 ```text
 [!] PROPOSED COMMAND
