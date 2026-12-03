@@ -171,6 +171,11 @@ NOVA-AI/
 ├── nova_ai.py
 ├── requirements.txt
 └── README.md
+│
+Images
+  └── nova1.png
+  └── nova2.png
+
 ```
 
 ## Security
