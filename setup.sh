@@ -1,6 +1,5 @@
 #!/bin/bash
-python3 -m venv myvenv; source myvenv/bin/activate
-curl -fsSL https://ollama.com/install.sh | sh
+python3 -m venv myvenv; source myvenv/bin/activate; pip install -r requirements.txt; curl -fsSL https://ollama.com/install.sh | sh
 
 sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
 sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
