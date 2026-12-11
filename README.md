@@ -95,7 +95,7 @@ cd NOVA-AI
 ### 2\. Install, Configure, pull and Run NOVA-AI (Qwen 3.5:9B model).
 
 ```bash
-chmod +x setup.sh;./setup.sh
+chmod +x setup.sh; source setup.sh
 ```
 
 ## Usage
