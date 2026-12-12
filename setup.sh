@@ -37,6 +37,7 @@ getent hosts dd20bb891979d25aebc8bec07b2b3bbc.r2.cloudflarestorage.com
 
 MODEL="qwen3.5:9b"
 if ! ollama list | awk 'NR>1 {print $1}' | grep -qxF "$MODEL"; then
+    nohup ollama serve > ~/ollama.log 2>&1 &
     ollama pull "$MODEL"
 else
     echo "$MODEL is already pulled, skipping."
@@ -63,6 +64,5 @@ sudo systemctl stop ollama
 CUDA_VISIBLE_DEVICES=-1 \
 ROCR_VISIBLE_DEVICES=-1 \
 OLLAMA_VULKAN=0 \
-ollama serve
 
 sudo systemctl start ollama
