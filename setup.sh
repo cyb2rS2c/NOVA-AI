@@ -19,7 +19,6 @@ fi
 
 sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
 sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
-sudo systemctl restart ollama
 
 if ! grep -qFx "104.18.17.170 registry.ollama.ai" /etc/hosts; then
     echo "104.18.17.170 registry.ollama.ai" | sudo tee -a /etc/hosts
