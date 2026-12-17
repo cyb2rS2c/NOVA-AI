@@ -34,14 +34,37 @@ else
 fi
 getent hosts dd20bb891979d25aebc8bec07b2b3bbc.r2.cloudflarestorage.com
 
+
 MODEL="qwen3.5:9b"
-if ! ollama list | awk 'NR>1 {print $1}' | grep -qxF "$MODEL"; then
+
+if ! curl -fsS http://localhost:11434/api/tags >/dev/null 2>&1; then
+    echo "Starting Ollama server..."
+
     nohup ollama serve > ~/ollama.log 2>&1 &
+
+    for i in {1..30}; do
+        if curl -fsS http://localhost:11434/api/tags >/dev/null 2>&1; then
+            break
+        fi
+        sleep 2
+    done
+fi
+
+if ! curl -fsS http://localhost:11434/api/tags >/dev/null 2>&1; then
+    echo "ERROR: Ollama failed to start."
+    echo "Check ~/ollama.log"
+    exit 1
+fi
+
+
+if ! ollama list | awk 'NR>1 {print $1}' | grep -qxF "$MODEL"; then
+    echo "Pulling $MODEL..."
     ollama pull "$MODEL"
 else
     echo "$MODEL is already pulled, skipping."
 fi
 
+echo "Ollama is ready!"
 
 ALIAS_CMD='alias nova-ai="~/nova_ai/myvenv/bin/python3 ~/nova_ai/nova_ai.py"'
 
