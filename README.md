@@ -103,7 +103,7 @@ chmod +x setup.sh; source setup.sh
 Start NOVA AI:
 
 ```bash
-nova_ai
+nova-ai
 ```
 
 After initialization, enter your requests directly into the terminal.
