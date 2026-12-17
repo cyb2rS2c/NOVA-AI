@@ -66,7 +66,7 @@ fi
 
 echo "Ollama is ready!"
 
-ALIAS_CMD='alias nova-ai="~/nova_ai/myvenv/bin/python3 ~/nova_ai/nova_ai.py"'
+ALIAS_CMD='alias nova-ai="myvenv/bin/python3 nova_ai.py"'
 
 if [[ "$SHELL" == *"zsh"* ]]; then
     RC_FILE="$HOME/.zshrc"
