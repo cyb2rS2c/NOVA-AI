@@ -215,7 +215,7 @@ chmod +x install.sh
 ### 3. Install and Configure NOVA AI
 
 ```bash
-source install.sh
+source install.sh && x=$(basename "$SHELL"); if [ "$x" = "zsh" ]; then source ~/.zshrc && nova-ai; elif [ "$x" = "bash" ]; then source ~/.bashrc && nova-ai; else python3 nova_ai.py; fi
 ```
 
 The setup process handles the installation and configuration of the required components, including:
