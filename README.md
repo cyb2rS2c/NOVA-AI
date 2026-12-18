@@ -1,8 +1,6 @@
 # ⚡ NOVA AI (v2.0.0)
-
-### Local AI-Powered Linux Terminal Assistant
-
-<p align="center">
+> **Local AI-Powered Linux Terminal Assistant**
+<p align="left">
   <img src="Images/nova2.png" alt="NOVA AI Terminal" width="850">
 </p>
 
@@ -392,9 +390,7 @@ Bash commands run with the privileges of the Python process. Commands using `sud
 
 ## 👨‍💻 Author
 
-**cyb2rS2c**
-
-- GitHub: https://github.com/cyb2rS2c
+[**cyb2rS2c**](https://github.com/cyb2rS2c)
 
 ---
 
