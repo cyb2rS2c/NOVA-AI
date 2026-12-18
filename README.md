@@ -243,7 +243,7 @@ The selected model is saved automatically in `.nova_model`.
 Start NOVA AI:
 
 ```bash
-nova-ai
+nova-ai || python3 nova_ai.py
 ```
 
 After initialization, enter your requests directly into the terminal.
