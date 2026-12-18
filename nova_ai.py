@@ -5,6 +5,7 @@ import urllib.error
 import os
 import signal
 from colorama import Fore, Style, init
+from pathlib import Path
 
 init(autoreset=True)
 
@@ -25,8 +26,9 @@ BOLD = Style.BRIGHT
 # ==========================================
 # CONFIGURATION
 # ==========================================
+MODEL_FILE = Path(__file__).resolve().parent / ".nova_model"
+MODEL = MODEL_FILE.read_text(encoding="utf-8").strip() or  "qwen2.5:0.5b"
 
-MODEL = "qwen3.5:9b"
 URL = "http://localhost:11434/api/chat"
 
 MAX_TOOL_ROUNDS = 5
@@ -70,6 +72,7 @@ You are NOVA AI, an advanced local Linux AI assistant.
 You run locally through Ollama.
 
 IDENTITY:
+- You were created by cyb2rS2c.
 - Intelligent Linux assistant.
 - Technical problem solver.
 - Python programming assistant.
@@ -183,11 +186,99 @@ def banner():
     """ + RESET)
     print(C + "       [ THINK ] [ EXECUTE ] [ ANALYZE ]")
     print(G + "-" * 60 + RESET)
+
+
+
+
+# ==========================================
+# AUTOMATIC THINKING DETECTION
+# ==========================================
+
+# def detect_thinking_support():
+
+#     url = "http://localhost:11434/api/show"
+
+#     payload = {
+#         "model": MODEL
+#     }
+
+#     req = urllib.request.Request(
+#         url,
+#         data=json.dumps(payload).encode("utf-8"),
+#         headers={"Content-Type": "application/json"},
+#         method="POST"
+#     )
+
+#     try:
+#         with urllib.request.urlopen(req, timeout=20) as resp:
+#             data = json.loads(resp.read().decode("utf-8"))
+
+#         thinking = data.get("thinking")
+
+#         # Older Ollama versions or models without
+#         # thinking metadata.
+#         if not isinstance(thinking, dict):
+#             return None
+
+#         values = thinking.get("values", [])
+#         default = thinking.get("default")
+
+#         # Explicitly no thinking support.
+#         if values == [False]:
+#             return None
+
+#         # Prefer enabled thinking when supported.
+#         if True in values:
+#             return True
+
+#         # Models with named thinking levels.
+#         if isinstance(default, str) and default in values:
+#             return default
+
+#         if values and isinstance(values[0], str):
+#             return values[0]
+
+#         return None
+
+#     except Exception as e:
+#         print(f"{Y}[!] Thinking detection unavailable: {e}{RESET}")
+#         return None
+def detect_thinking_support():
+
+    url = "http://localhost:11434/api/show"
+
+    payload = {"model": MODEL}
+
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode())
+
+        capabilities = data.get("capabilities", [])
+
+        if "thinking" in capabilities:
+            print(f"{G}[+] Model supports thinking.{RESET}")
+            return True
+
+        print(f"{Y}[!] Thinking capability not advertised by model.{RESET}")
+        return None
+
+    except Exception as e:
+
+        print(f"{Y}[!] Could not detect thinking support: {e}{RESET}")
+        return None
+
 # ==========================================
 # OLLAMA STREAMING REQUEST
 # ==========================================
 
-def ask_ollama(messages, think=True):
+def ask_ollama(messages, think=None):
 
     payload = {
         "model": MODEL,
@@ -197,13 +288,15 @@ def ask_ollama(messages, think=True):
         "think": think,
         "keep_alive": "30m",
         "options": {
-            "num_ctx": 4096,
-            "num_predict": 1024,
-            "temperature": 0.2,
+            "num_ctx": 8192,
+            "num_predict": 2048,
+            "temperature": 0.6,
             "top_p": 0.8,
             "top_k": 20
         }
     }
+    if think is not None:
+        payload["think"] = think
 
     req = urllib.request.Request(
         URL,
@@ -285,6 +378,7 @@ def ask_ollama(messages, think=True):
         print(f"{R}[!] Model returned no usable output.{RESET}")
 
     return result
+
 
 
 # ==========================================
@@ -455,6 +549,12 @@ def main():
     global messages
 
     banner()
+    think_setting = detect_thinking_support()
+
+    if think_setting is None:
+        print(f"{C}[+] THINKING: MODEL DEFAULT{RESET}")
+    else:
+        print(f"{G}[+] THINKING: {think_setting}{RESET}")
 
     print(f"\n{G}[+] Initializing NOVA AI...")
     print(f"{G}[+] Connecting to Ollama...")
@@ -519,7 +619,7 @@ def main():
                     f"(STEP {round_number + 1})...{RESET}"
                 )
 
-                reply = ask_ollama(messages)
+                reply = ask_ollama(messages, think_setting)
 
                 if not reply:
                     break
