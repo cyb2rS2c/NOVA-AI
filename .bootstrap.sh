@@ -133,5 +133,3 @@ fi
 
 echo "[+] Alias configured: nova-ai"
 clear
-echo -e "\033[0;32m[+] Run 'source $RC_FILE' in your terminal to load it.\033[0m"
-nova-ai
