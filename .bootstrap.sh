@@ -106,7 +106,9 @@ echo "Ollama is ready!"
 # Save model for nova_ai.py
 echo "$MODEL" > .nova_model
 
-ALIAS_CMD='alias nova-ai="myvenv/bin/python3 nova_ai.py"'
+x="$PWD"
+
+ALIAS_CMD="alias nova-ai='$x/myvenv/bin/python3 $x/nova_ai.py'"
 
 if [[ "${SHELL:-}" == *"zsh"* ]]; then
     RC_FILE="$HOME/.zshrc"
@@ -114,18 +116,19 @@ else
     RC_FILE="$HOME/.bashrc"
 fi
 
-if ! grep -qFx "$ALIAS_CMD" "$RC_FILE" 2>/dev/null; then
-    echo "$ALIAS_CMD" >> "$RC_FILE"
+touch "$RC_FILE"
+
+if ! grep -qF "$ALIAS_CMD" "$RC_FILE" 2>/dev/null; then
+    printf '%s\n' "$ALIAS_CMD" >> "$RC_FILE"
     echo "[+] Alias added to $RC_FILE."
 else
     echo "[+] Alias already exists in $RC_FILE, skipping."
 fi
 
-# Load alias only when setup is running inside Zsh
-if [[ -n "${ZSH_VERSION:-}" ]]; then
+# Load alias immediately
+if [[ -n "${ZSH_VERSION:-}" || -n "${BASH_VERSION:-}" ]]; then
     eval "$ALIAS_CMD"
-elif [[ -n "${BASH_VERSION:-}" ]]; then
-    eval "$ALIAS_CMD"
+    echo "[+] nova-ai command is now available."
 fi
 
 echo "[+] Alias configured: nova-ai"
