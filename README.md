@@ -1,4 +1,4 @@
-# ⚡ NOVA AI (v2.0.0)
+# ⚡ NOVA AI (v2.0.1)
 > **Local AI-Powered Linux Terminal Assistant**
 <p align="left">
   <img src="Images/nova2.png" alt="NOVA AI Terminal" width="850">
